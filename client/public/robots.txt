@@ -1,0 +1,44 @@
+# NewsPercent crawl policy & Content Signals
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /sitemap.xml
+Allow: /.well-known/mcp/server-card.json
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /greetings/
+
+# Explicitly allow AI search & assistant agents on public pages
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /greetings/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /greetings/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /greetings/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /greetings/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /greetings/
+
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Sitemap: https://newspercent.com/sitemap.xml

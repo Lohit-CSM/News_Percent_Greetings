@@ -1,0 +1,46 @@
+# NewsPercent
+
+> A Movement Against Noisy Media. Youth-led digital media initiative delivering clear, relevant, reliable, and responsible journalism — plus the official NewsPercent New Year 2027 Greeting Platform and NewsPercent Scholars initiative.
+
+## Key Public Pages
+
+- [Home — New Year 2027 Greetings, Scholars & About](https://newspercent.com/): Public editorial landing page featuring the NewsPercent New Year 2027 message, NewsPercent Scholars overview, About NewsPercent mission/vision, and official social links.
+- [XML Sitemap](https://newspercent.com/sitemap.xml): Canonical list of publicly indexable URLs on newspercent.com.
+- [Robots & Content Signals](https://newspercent.com/robots.txt): Crawl policy, sitemap pointer, and AI Content-Signal preferences (`search=yes, ai-input=yes, ai-train=no`).
+- [MCP Server Card](https://newspercent.com/.well-known/mcp/server-card.json): Machine-readable SEP-1649 Server Card describing NewsPercent's read-only public MCP endpoint.
+
+## About NewsPercent
+
+NewsPercent is a youth-led digital media initiative built with a simple belief: journalism should inform, not overwhelm. In a world filled with endless information, misinformation, and unnecessary noise, NewsPercent focuses on relevant, reliable, and engaging stories across:
+
+India, World, Technology, Business, Sports, Automobiles, Lifestyle, Entertainment, Startups, and Education.
+
+- **Mission:** Make information meaningful by delivering news that is clear, relevant, responsible, and accessible to everyone.
+- **Vision:** Build a trusted, independent, and innovative digital media platform connecting people with stories that matter and creating opportunities for the next generation of media professionals.
+- **What Makes Us Different:** Youth-led perspective, responsible reporting, digital-first approach, meaningful storytelling, community-driven.
+
+## NewsPercent Scholars
+
+> Discover. Connect. Collaborate. Inspire. — Where Student Potential Meets Opportunity.
+
+NewsPercent Scholars is a student-focused platform created to bring talented, ambitious, and innovative students together with opportunities, mentors, peers, and ideas across six pillars:
+
+1. Showcase Your Journey
+2. Connect with Like-minded Students
+3. Interact with Industry Leaders
+4. Discover Opportunities
+5. Share Ideas and Innovations
+6. Learn Through Experiences
+
+## Official Channels & Contact
+
+- Website: https://newspercent.com
+- WhatsApp: https://wa.me/918179323368 (+91 81793 23368)
+- Instagram: https://www.instagram.com/news_percent?hvrq=b3c3eDk0dzhnOGlm
+- YouTube: https://youtube.com/@newspercent?si=34H0fX8Ss6z8aWDx
+- LinkedIn: https://www.linkedin.com/company/newspercent/
+- X (Twitter): https://x.com/newspercentnews?s=11
+
+## Privacy & Restricted Paths
+
+Personalised recipient greeting links (`/greetings/*`) and administrative routes (`/admin/*`, `/api/*`) are intentionally excluded from public listings and disallowed from crawling to protect recipient privacy and platform security.

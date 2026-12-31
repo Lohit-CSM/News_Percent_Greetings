@@ -1,0 +1,25 @@
+# Optional Apache/LiteSpeed rules to route /greetings, /admin, /api,
+# and agent-readiness files to the local Node.js greeting server without
+# disturbing existing newspercent.com files.
+# Adjust port 5000 if Hostinger assigns a different port.
+
+RewriteEngine On
+
+# Proxy agent-readiness discovery files
+RewriteRule ^robots\.txt$ http://127.0.0.1:5000/robots.txt [P,L]
+RewriteRule ^llms\.txt$ http://127.0.0.1:5000/llms.txt [P,L]
+RewriteRule ^sitemap\.xml$ http://127.0.0.1:5000/sitemap.xml [P,L]
+RewriteRule ^\.well-known/mcp/server-card\.json$ http://127.0.0.1:5000/.well-known/mcp/server-card.json [P,L]
+
+# Proxy API requests (including /api/mcp) to Node.js backend
+RewriteRule ^api/(.*)$ http://127.0.0.1:5000/api/$1 [P,L]
+
+# Proxy personalised greetings (preserves server-injected Open Graph metadata)
+RewriteRule ^greetings/(.*)$ http://127.0.0.1:5000/greetings/$1 [P,L]
+
+# Proxy admin dashboard routes
+RewriteRule ^admin(.*)$ http://127.0.0.1:5000/admin$1 [P,L]
+
+# Proxy built Vite static assets (only if not colliding with existing site assets)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^assets/(.*)$ http://127.0.0.1:5000/assets/$1 [P,L]

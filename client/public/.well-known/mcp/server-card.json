@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "newspercent-public",
+  "version": "1.0.0",
+  "title": "NewsPercent Public MCP Server",
+  "description": "Read-only public MCP endpoint providing verified brand information about NewsPercent, NewsPercent Scholars, and official social channels. Does not expose private recipient data or admin functionality.",
+  "endpoint": "https://newspercent.com/api/mcp",
+  "url": "https://newspercent.com/api/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://newspercent.com/api/mcp"
+  },
+  "serverInfo": {
+    "name": "newspercent-public",
+    "version": "1.0.0",
+    "title": "NewsPercent Public Information Server"
+  },
+  "protocolVersion": "2025-03-26",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false
+  },
+  "homepage": "https://newspercent.com",
+  "documentationUrl": "https://newspercent.com/llms.txt",
+  "contact": {
+    "url": "https://wa.me/918179323368"
+  }
+}

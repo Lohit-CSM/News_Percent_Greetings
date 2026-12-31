@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="NewsPercent New Year 2027 Greeting">
+  <rect width="1200" height="630" fill="#FAF8F4" />
+  <rect x="0" y="0" width="1200" height="16" fill="#FFD400" />
+  <rect x="0" y="614" width="1200" height="16" fill="#000000" />
+  <rect x="72" y="64" width="1056" height="502" fill="#FFFFFF" stroke="#D8D0C0" stroke-width="2" />
+  <rect x="132" y="128" width="60" height="60" fill="#000000" />
+  <text x="162" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="28"><tspan fill="#FFFFFF">N</tspan><tspan fill="#FFD400">%</tspan></text>
+  <text x="212" y="168" font-family="Arial, sans-serif" font-weight="800" font-size="32" fill="#000000">NewsPercent</text>
+  <text x="132" y="295" font-family="Georgia, serif" font-size="28" letter-spacing="4" fill="#5F6368">HAPPY NEW YEAR</text>
+  <text x="132" y="420" font-family="Georgia, serif" font-size="140" font-weight="600" fill="#000000">2027</text>
+  <rect x="132" y="454" width="180" height="6" fill="#FFD400" />
+  <text x="132" y="504" font-family="Arial, sans-serif" font-size="20" letter-spacing="2.2" fill="#5F6368">A MOVEMENT AGAINST NOISY MEDIA.</text>
+</svg>
