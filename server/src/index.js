@@ -71,6 +71,8 @@ app.use(sanitizeRequest);
 // Registered before rate limiting & static handler so AI agents always get HTTP 200.
 app.use('/', agentRoutes);
 
+let dbConnectionError = null;
+
 // Health endpoint for Hostinger monitoring
 app.get('/api/health', (_req, res) => {
   res.json({
@@ -78,7 +80,10 @@ app.get('/api/health', (_req, res) => {
     service: 'newspercent-greetings-2027',
     environment: env.nodeEnv,
     databaseConfigured: isMongoConfigured(),
+    databaseConnected: Boolean(isMongoConfigured() && !dbConnectionError),
+    databaseError: dbConnectionError || undefined,
     cloudinaryConfigured: isCloudinaryConfigured(),
+    hasClientBuild: fs.existsSync(path.resolve(__dirname, '../../client/dist/index.html')),
     timestamp: new Date().toISOString()
   });
 });
@@ -210,25 +215,32 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 async function startServer() {
-  try {
-    if (isMongoConfigured()) {
+  // Start listening immediately so Hostinger health checks and public pages respond
+  // even while MongoDB Atlas connects (or if Atlas IP allowlist still needs updating).
+  app.listen(env.port, '0.0.0.0', () => {
+    console.log(`[Server] NewsPercent Greeting Platform running on port ${env.port} (${env.nodeEnv})`);
+    console.log(`[Server] Public URL: ${env.publicSiteUrl}`);
+    console.log(`[Server] Client dist detected: ${hasClientBuild}`);
+    if (!isCloudinaryConfigured()) {
+      console.warn('[Warning] Cloudinary credentials not configured yet (photo upload disabled until set).');
+    }
+  });
+
+  if (isMongoConfigured()) {
+    try {
       await connectDB();
-    } else {
-      console.warn(
-        '[Warning] MONGODB_URI is not configured yet. Copy server/.env.example to server/.env and add your Atlas URI.'
+      dbConnectionError = null;
+    } catch (err) {
+      dbConnectionError = err.message;
+      console.error('[DB Connection Error]', err.message);
+      console.error(
+        '[Hint] Verify MONGODB_URI and allowlist Hostinger server IP (or 0.0.0.0/0) in MongoDB Atlas -> Network Access.'
       );
     }
-
-    app.listen(env.port, () => {
-      console.log(`[Server] NewsPercent Greeting Platform running on port ${env.port} (${env.nodeEnv})`);
-      console.log(`[Server] Public URL: ${env.publicSiteUrl}`);
-      if (!isCloudinaryConfigured()) {
-        console.warn('[Warning] Cloudinary credentials not configured yet (photo upload disabled until set).');
-      }
-    });
-  } catch (err) {
-    console.error('[Startup Error]', err.message);
-    process.exit(1);
+  } else {
+    console.warn(
+      '[Warning] MONGODB_URI is not configured yet. Set MONGODB_URI in Hostinger Environment Variables or server/.env.'
+    );
   }
 }
 

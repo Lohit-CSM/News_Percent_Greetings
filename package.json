@@ -2,6 +2,7 @@
   "name": "newspercent-greetings-platform",
   "version": "1.0.0",
   "private": true,
+  "main": "server/src/index.js",
   "description": "NewsPercent New Year 2027 Personalised Greeting Platform",
   "scripts": {
     "install:all": "npm --prefix server install --omit=dev --no-audit --no-fund && npm --prefix client install --include=dev --no-audit --no-fund",
